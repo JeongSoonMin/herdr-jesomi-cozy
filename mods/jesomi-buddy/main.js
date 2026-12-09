@@ -14,7 +14,7 @@ const COZY_IDLE_LINES = [
   "Ready whenever ✨",
 ];
 
-const BENTO_IDLE_LINES = [
+const DIARY_IDLE_LINES = [
   "Ready to help 🎀",
   "You've got this! 🐾",
   "Snack break soon? ✨",
@@ -134,8 +134,8 @@ export default class JesomiBuddy extends View {
       };
     }
 
-    const lines = variant === "bento" ? BENTO_IDLE_LINES : COZY_IDLE_LINES;
-    const sprite = variant === "bento"
+    const lines = variant === "diary" ? DIARY_IDLE_LINES : COZY_IDLE_LINES;
+    const sprite = variant === "diary"
       ? "mods/jesomi-buddy/art/bowtie.png"
       : "mods/jesomi-buddy/art/sleep.png";
 
