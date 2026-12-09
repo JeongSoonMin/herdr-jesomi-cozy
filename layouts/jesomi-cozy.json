@@ -115,7 +115,7 @@
         },
         "100": {
           "root": {
-            "terminal_opacity": 1.0
+            "terminal_opacity": 1
           }
         }
       }
@@ -124,27 +124,19 @@
       "kind": "choice",
       "label": "Panel opacity",
       "description": "Translucency of the sidebar and right Files/Changes panel.",
-      "default": "dark_75",
+      "default": "75",
       "choices": [
         {
-          "value": "dark_55",
-          "label": "Dark · 55% Translucent"
+          "value": "55",
+          "label": "55% · Vivid"
         },
         {
-          "value": "dark_75",
-          "label": "Dark · 75% Frosted"
+          "value": "75",
+          "label": "75% · Frosted"
         },
         {
-          "value": "dark_88",
-          "label": "Dark · 88% Rich"
-        },
-        {
-          "value": "light_75",
-          "label": "Light · 75% Frosted"
-        },
-        {
-          "value": "light_88",
-          "label": "Light · 88% Rich"
+          "value": "88",
+          "label": "88% · Rich"
         },
         {
           "value": "solid",
@@ -152,44 +144,28 @@
         }
       ],
       "set": {
-        "dark_55": {
+        "55": {
           "sidebar": {
-            "background": "#1713168c"
+            "background": "chrome_55"
           },
           "panel": {
-            "background": "#1e191c99"
+            "background": "panel_55"
           }
         },
-        "dark_75": {
+        "75": {
           "sidebar": {
-            "background": "#171316bf"
+            "background": "chrome_75"
           },
           "panel": {
-            "background": "#1e191ccc"
+            "background": "panel_75"
           }
         },
-        "dark_88": {
+        "88": {
           "sidebar": {
-            "background": "#171316e0"
+            "background": "chrome_88"
           },
           "panel": {
-            "background": "#1e191ce6"
-          }
-        },
-        "light_75": {
-          "sidebar": {
-            "background": "#f5ece0bf"
-          },
-          "panel": {
-            "background": "#fdf9f2cc"
-          }
-        },
-        "light_88": {
-          "sidebar": {
-            "background": "#f5ece0e0"
-          },
-          "panel": {
-            "background": "#fdf9f2e6"
+            "background": "panel_88"
           }
         },
         "solid": {
@@ -226,18 +202,6 @@
         }
       ],
       "set": {
-        "off": {
-          "sheet": {
-            "gap": 0
-          },
-          "main": {
-            "content": {
-              "pane": {
-                "gap": 0
-              }
-            }
-          }
-        },
         "4": {
           "sheet": {
             "gap": 4
@@ -270,6 +234,18 @@
             "content": {
               "pane": {
                 "gap": 12
+              }
+            }
+          }
+        },
+        "off": {
+          "sheet": {
+            "gap": 0
+          },
+          "main": {
+            "content": {
+              "pane": {
+                "gap": 0
               }
             }
           }
@@ -330,7 +306,7 @@
     {
       "id": "sidebar",
       "type": "column",
-      "background": "#171316bf",
+      "background": "chrome_75",
       "children": [
         {
           "id": "sidebar-top",
@@ -487,7 +463,7 @@
                 {
                   "id": "panel",
                   "type": "column",
-                  "background": "#1e191ccc",
+                  "background": "panel_75",
                   "radius": 11,
                   "border": {
                     "width": 1,
