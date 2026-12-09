@@ -1,0 +1,56 @@
+# Jesomi Cozy Room
+
+A warm, fairy-tale watercolor Herdr layout featuring Jesomi (a fluffy white Maltipoo puppy with light-brown drooping ears) softly peeking through translucent terminal panes, rounded floating pill tabs, live agent-reactive companion art in the sidebar, and automatic dark/light themes.
+
+![Jesomi Cozy Room](preview.png)
+
+## What you see
+
+- **Window backdrop (`background`):** A full-bleed `cover` watercolor room illustration with a calm, uncluttered center (`backgrounds/jesomi-cozy-dark.png` at night: starry window, warm star nightlight, and Jesomi asleep in a striped bed in the bottom-right corner; `backgrounds/jesomi-cozy-light.png` in daytime: sunlit sheer curtains, pastel cushions, and Jesomi holding a star magic wand).
+- **Left sidebar (`268px` wide, `min: 44`, `max: 480`, translucent `#171316bf`):**
+  - **Top bar (`46px`):** Window-draggable header with macOS traffic lights (`[12, 16]`) and sidebar fold/hide toggle (`sheet-side` `part: "top"`).
+  - **Lists (`sidebar-lists`):** Vertically split `spaces` and `agents` (`sheet-side`) separated by a `1px` `border` divider (`accent` on hover/drag).
+  - **Jesomi Buddy (`58px`):** Rounded companion card (`mods/jesomi-buddy`) displaying a live transparent Jesomi sprite inside an `accent` circular tint (`#f2c57c22` dark / `#c97b5322` light) alongside status text and a pulsing indicator dot. Collapses to a `26×26px` avatar + corner status dot in rail mode (`< 160px`).
+  - **Footer (`32px`):** Machine picker and Settings button (`sheet-side` `part: "foot"`).
+- **Right workspace (`work`):**
+  - **Tab bar (`46px`, `jesomi-tabs`):** Vertically centered rounded pill tabs—active tab `30px` tall (`radius: 9`) with a `1px` `accent` border, inactive tabs `28px` tall (`radius: 8`), `+` pill button, and right-aligned `Files` / `Changes` pill toggles.
+  - **Terminal sheet (`main`):** Rounded `11px` panes separated by `8px` gaps, `1px` `border`, `1px` `accent` focus outline, `0.18` veil on unfocused panes, and `0.87` `terminal_opacity` revealing the Jesomi illustration underneath. Each pane uses a `32px` translucent `jesomi-pane` header showing the program icon, title, folder path, and a rounded `accent`-tinted git branch pill.
+  - **Side panel (`panel`, `368px` wide, hidden by default):** Translucent `11px` rounded container (`#1e191ccc`) hosting `files` and `changes` (`bare: true`).
+
+## How it behaves
+
+- **Automatic Dark/Light themes:** Root `"theme": { "dark": "jesomi-cozy-dark", "light": "jesomi-cozy-light" }` switches terminal ANSI colors and UI tokens between warm cocoa-plum (`#1e191c` / `#f2c57c`) and sunlit cream linen (`#fdf9f2` / `#c97b53`).
+- **Jesomi Buddy states:** Reads `agents()` live in priority order:
+  - `blocked` → `art/confused.png` (`"Needs your help!"`, pulsing `blocked` dot); clicking runs `agent.focus` on the first blocked agent.
+  - `done` → `art/wave.png` (`"All done! ✨"`, `done` dot); clicking focuses the first done agent.
+  - `working` → `art/wand.png` (`"Casting code magic... ✨"`, pulsing `working` dot); clicking focuses the first working agent.
+  - `idle` → `art/sleep.png` (`"Cozy nap time 💤"` / `"Wagging tail 🐾"` / `"Ready whenever ✨"`); clicking cycles lines.
+- **Custom companion name:** Hovering the card reveals a pencil icon (`mods/workspace-chrome/square-pen.svg`), right-clicking the card or rail avatar, or running `Rename Jesomi companion` in the Command Palette (`mod.open` for `jesomi-buddy`) opens a `320×184` rename dialog (`InputState` + `Save` / `Cancel`, `Esc` to close). Leaving it blank resets to `"Jesomi"`; the custom name persists via `shared("jesomi.name")` / `setShared("jesomi.name", ...)`.
+- **Settings → Look options:**
+  - `Wallpaper`: switches `root.background` between `Night · Starry Cushion Room` (`jesomi-cozy-dark.png`), `Day · Sunlit Cushion Room` (`jesomi-cozy-light.png`), and `Solid · Theme Color` (`"chrome"`).
+  - `Terminal opacity`: `65%`, `78%`, `87%`, `95%`, `100%` (patches `root.terminal_opacity` and syncs `jesomi-pane` header alpha via `layoutOptions().terminal_opacity`).
+  - `Panel opacity`: `Dark · 55%`, `Dark · 75%`, `Dark · 88%`, `Light · 75%`, `Light · 88%`, `100% · Solid Theme` (patches `sidebar.background` and `panel.background`).
+  - `Pane gaps`, `Sidebar button`, `Space marks`, `Helpers`: adjust spacing and `sheet-side` behavior.
+
+## Built from
+
+- **Layout:** `layouts/jesomi-cozy.json` (`root` row → `sidebar` column + `work` column; `titlebar: "none"`, `traffic_lights: [12, 16]`, `terminal_padding: [10, 18]`, `terminal_line_height: 1.15`).
+- **Themes:** `themes/jesomi-cozy-dark.json` and `themes/jesomi-cozy-light.json` (all 6-digit `#rrggbb` tokens).
+- **Custom mods:**
+  - `mods/jesomi-buddy/` (`mod.json`, `main.js`, `art/{wand,wave,confused,sleep,bowtie}.png`) using `agents`, `layout`, `props`, `run`, `theme`.
+  - `mods/jesomi-tabs/` (`mod.json`, `main.js`, `sidebar.js`) using `spaces`, `panes`, `checking`, `run`, `openOverlay`, `theme`, `window`, `shared`, `setShared`, `layout`, `settings`.
+  - `mods/jesomi-pane/` (`mod.json`, `main.js`) using `panes`, `props`, `run`, `theme`, `home`, `layoutOptions`.
+- **Shipped mods used:** `sheet-side`, `files`, `changes`, `pane` icons (`mods/pane/*.svg`), `workspace-chrome` icons, `tabs` window caption icons.
+- **Assets:** `backgrounds/jesomi-cozy-dark.png`, `backgrounds/jesomi-cozy-light.png`, `layouts/jesomi-cozy.png`.
+
+## Watch out
+
+- `themes/*.json` must keep strict 6-digit `#rrggbb` hex values (alpha belongs on layout node backgrounds or mod styles via a `withAlpha` helper that normalizes 7- and 9-character hex strings).
+- `jesomi-tabs` uses `layout.select` / `layout.show` / `layout.hide` on node IDs `panel` and `panel-body`, and `sidebar.js` toggles `sidebar` and `sheet-left-margin`—keep those IDs intact.
+- `main.content.pane` intentionally omits `background` so `root.terminal_opacity` reveals `root.background`.
+
+## Done when
+
+- `herdr-app check ~/.config/herdr-app/mods/jesomi-buddy`, `jesomi-tabs`, and `jesomi-pane` all exit `0`.
+- `herdr-app do layout.switch '{"name":"jesomi-cozy"}'` switches cleanly and `herdr-app status` reports `"layout": "jesomi-cozy"` with `"errors": []`.
+- Changing `Wallpaper`, `Terminal opacity`, and `Panel opacity` in Settings → Look updates the backdrop and panel translucency immediately without `layout.error`.
