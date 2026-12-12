@@ -475,7 +475,7 @@
                           "id": "files",
                           "type": "block",
                           "content": {
-                            "mod": "files",
+                            "mod": "files-editor",
                             "props": {
                               "bare": true
                             }
