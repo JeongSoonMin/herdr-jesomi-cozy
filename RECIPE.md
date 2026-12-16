@@ -1,6 +1,6 @@
 # Jesomi Cozy Room
 
-A warm, fairy-tale watercolor Herdr layout featuring Jesomi (a fluffy white Maltipoo puppy with light-brown drooping ears) softly peeking through translucent terminal panes, rounded floating pill tabs, live agent-reactive companion art in the sidebar, and automatic dark/light themes.
+A warm, fairy-tale watercolor room for Herdr: Jesomi (a fluffy white Maltipoo puppy with light-brown drooping ears) peeks out from behind translucent terminal panes, the tabs float as rounded pills, companion art in the sidebar reacts to your agents, and the layout switches between dark and light themes automatically.
 
 ![Jesomi Cozy Room](preview.png)
 
