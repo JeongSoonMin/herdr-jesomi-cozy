@@ -19,12 +19,14 @@ Copy the repository folders into `~/.config/herdr-app/` (never overwrite existin
 1. `layouts/jesomi-cozy.json` & `layouts/jesomi-cozy.png` → `~/.config/herdr-app/layouts/`
 2. `themes/jesomi-cozy-dark.json` & `themes/jesomi-cozy-light.json` → `~/.config/herdr-app/themes/`
 3. `backgrounds/jesomi-cozy-dark.png` & `backgrounds/jesomi-cozy-light.png` → `~/.config/herdr-app/backgrounds/`
-4. `mods/jesomi-buddy/`, `mods/jesomi-tabs/`, `mods/jesomi-pane/` → `~/.config/herdr-app/mods/`
+4. `mods/jesomi-buddy/`, `mods/jesomi-tabs/`, `mods/jesomi-pane/`, `mods/jesomi-tree/`, `mods/files-editor/` → `~/.config/herdr-app/mods/`
 5. Verify mods & switch layout:
    ```sh
    herdr-app check ~/.config/herdr-app/mods/jesomi-buddy
    herdr-app check ~/.config/herdr-app/mods/jesomi-tabs
    herdr-app check ~/.config/herdr-app/mods/jesomi-pane
+   herdr-app check ~/.config/herdr-app/mods/jesomi-tree
+   herdr-app check ~/.config/herdr-app/mods/files-editor
    herdr-app do layout.switch '{"name":"jesomi-cozy"}'
    ```
 
@@ -36,11 +38,11 @@ Switch between your layouts anytime with `Cmd+Shift+L` (macOS) or `Ctrl+Shift+L`
 - **Automatic Dark / Light Themes:** Matched `jesomi-cozy-dark` and `jesomi-cozy-light` color palettes that follow your system appearance.
 - **Live Opacity Controls (`Settings → Look`):**
   - **Terminal opacity** (`65%` / `78%` / `87%` / `95%` / `100%`) synced with translucent `jesomi-pane` headers.
-  - **Panel opacity** (`Dark 55%/75%/88%`, `Light 75%/88%`, `Solid`) for the sidebar and right `Files`/`Changes` panel.
-- **Jesomi Buddy Companion (`mods/jesomi-buddy`):** Reacts live to `agents()` status (`working` magic wand, `done` waving, `blocked` confused `?`, `idle` cozy nap—click to focus the agent or pet Jesomi; hover edit icon, right-click, or use `Rename Jesomi companion` in the palette to rename your companion).
+  - **Panel opacity** (`55%` / `75%` / `88%` / `Solid`) for the sidebar and right `Files`/`Changes` panel — one setting for both appearances.
+- **Jesomi Buddy Companion (`mods/jesomi-buddy`):** Reacts live to `agents()` status (`working` stroll, `done` waving, `blocked` confused `?`, `idle` cozy nap—click to focus the agent or pet Jesomi; hover edit icon, right-click, or use `Rename Jesomi companion` in the palette to rename your companion).
 - **Pill Tabs & Clean Panes (`mods/jesomi-tabs`, `mods/jesomi-pane`):** Floating rounded pill tabs, `Files` / `Changes` toolbar pills, and rounded git branch badges.
 
-> **Light mode tip:** While terminal and UI colors switch automatically with your OS appearance, wallpaper images and translucent panel tints are chosen via layout options. In Light mode, open **Settings → Look** and set **Wallpaper** to **Day** and **Panel opacity** to **Light** (or choose **Solid** for fully automatic dark/light colors).
+> **Light mode tip:** While terminal and UI colors switch automatically with your OS appearance, the wallpaper image is chosen via layout options. In Light mode, open **Settings → Look** and set **Wallpaper** to **Day** (panel opacity `55%/75%/88%` tint in both appearances; **Solid** uses fully opaque theme colors).
 
 ## Companion Mods
 
