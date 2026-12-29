@@ -19,13 +19,14 @@ Copy the repository folders into `~/.config/herdr-app/` (never overwrite existin
 1. `layouts/jesomi-cozy.json` & `layouts/jesomi-cozy.png` → `~/.config/herdr-app/layouts/`
 2. `themes/jesomi-cozy-dark.json` & `themes/jesomi-cozy-light.json` → `~/.config/herdr-app/themes/`
 3. `backgrounds/jesomi-cozy-dark.png` & `backgrounds/jesomi-cozy-light.png` → `~/.config/herdr-app/backgrounds/`
-4. `mods/jesomi-buddy/`, `mods/jesomi-tabs/`, `mods/jesomi-pane/`, `mods/jesomi-tree/`, `mods/files-editor/` → `~/.config/herdr-app/mods/`
+4. `mods/jesomi-buddy/`, `mods/jesomi-tabs/`, `mods/jesomi-pane/`, `mods/jesomi-tree/`, `mods/jesomi-statusbar/`, `mods/files-editor/` → `~/.config/herdr-app/mods/`
 5. Verify mods & switch layout:
    ```sh
    herdr-app check ~/.config/herdr-app/mods/jesomi-buddy
    herdr-app check ~/.config/herdr-app/mods/jesomi-tabs
    herdr-app check ~/.config/herdr-app/mods/jesomi-pane
    herdr-app check ~/.config/herdr-app/mods/jesomi-tree
+   herdr-app check ~/.config/herdr-app/mods/jesomi-statusbar
    herdr-app check ~/.config/herdr-app/mods/files-editor
    herdr-app do layout.switch '{"name":"jesomi-cozy"}'
    ```
@@ -41,6 +42,7 @@ Switch between your layouts anytime with `Cmd+Shift+L` (macOS) or `Ctrl+Shift+L`
   - **Panel opacity** (`55%` / `75%` / `88%` / `Solid`) for the sidebar and right `Files`/`Changes` panel — one setting for both appearances.
 - **Jesomi Buddy Companion (`mods/jesomi-buddy`):** Reacts live to `agents()` status (`working` stroll, `done` waving, `blocked` confused `?`, `idle` cozy nap—click to focus the agent or pet Jesomi; hover edit icon, right-click, or use `Rename Jesomi companion` in the palette to rename your companion).
 - **Pill Tabs & Clean Panes (`mods/jesomi-tabs`, `mods/jesomi-pane`):** Floating rounded pill tabs, `Files` / `Changes` / `Commands` toolbar pills, and rounded git branch badges.
+- **Bottom Status Bar (`mods/jesomi-statusbar`):** A `30px` bar under the terminal sheet with the active space/tab on the left and the live local clock (date + `HH:MM:SS`) on the right; its translucency follows **Panel opacity**.
 
 > **Light mode tip:** While terminal and UI colors switch automatically with your OS appearance, the wallpaper image is chosen via layout options. In Light mode, open **Settings → Look** and set **Wallpaper** to **Day** (panel opacity `55%/75%/88%` tint in both appearances; **Solid** uses fully opaque theme colors).
 

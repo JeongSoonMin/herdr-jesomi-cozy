@@ -148,12 +148,18 @@
           "sidebar": {
             "background": "chrome_55"
           },
+          "statusbar": {
+            "background": "chrome_55"
+          },
           "panel": {
             "background": "panel_55"
           }
         },
         "75": {
           "sidebar": {
+            "background": "chrome_75"
+          },
+          "statusbar": {
             "background": "chrome_75"
           },
           "panel": {
@@ -164,12 +170,18 @@
           "sidebar": {
             "background": "chrome_88"
           },
+          "statusbar": {
+            "background": "chrome_88"
+          },
           "panel": {
             "background": "panel_88"
           }
         },
         "solid": {
           "sidebar": {
+            "background": "chrome"
+          },
+          "statusbar": {
             "background": "chrome"
           },
           "panel": {
@@ -524,11 +536,14 @@
           "resizable": false
         },
         {
-          "id": "work-bottom",
-          "type": "row",
-          "children": [],
+          "id": "statusbar",
+          "type": "block",
+          "background": "chrome_75",
+          "content": {
+            "mod": "jesomi-statusbar"
+          },
           "size": {
-            "px": 8
+            "px": 30
           }
         }
       ],
