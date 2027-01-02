@@ -302,7 +302,21 @@ export default class FilesEditor extends View {
           const st = await exec("git", ["--no-optional-locks", "-c", "core.fsmonitor=false", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"], { cwd: root, on }).catch(() => null);
           if (st?.code === 0) for (const entry of st.stdout.split("\0").filter(Boolean).slice(0, TOTAL)) {
             const xy = entry.slice(0, 2);
-            marks[under(root, entry.slice(3))] = xy === "??" || xy.includes("A") ? "A" : xy.includes("U") ? "U" : xy.includes("D") ? "D" : "M";
+            const mark = xy === "??" || xy.includes("A") ? "A" : xy.includes("U") ? "U" : xy.includes("D") ? "D" : "M";
+            const abs = under(root, entry.slice(3));
+            marks[abs] = mark;
+            // Rows look marks up by the path under this.root (the pane cwd),
+            // which is a subdirectory of the repo root when the pane sits
+            // inside the repo — and git reports the root with forward
+            // slashes while a Windows cwd may use backslashes. Key by the
+            // path relative to this.root too, in both separator styles.
+            const paneRoot = String(this.root ?? "").replace(/\\/g, "/").replace(/\/+$/, "");
+            const normAbs = abs.replace(/\\/g, "/");
+            if (paneRoot && normAbs.startsWith(`${paneRoot}/`)) {
+              const relToPane = normAbs.slice(paneRoot.length + 1);
+              marks[under(paneRoot, relToPane)] = mark;
+              marks[under(this.root, relToPane)] = mark;
+            }
           }
         }
         if (!this.current(context)) return;
@@ -393,6 +407,7 @@ export default class FilesEditor extends View {
     const name = `${hash(`${abs}|${info.mtime}|${info.size}`)}.${ext === "jpeg" ? "jpg" : ext}`;
     await fs.mkdir(`${appHome()}/${CACHE_DIR}`, { recursive: true });
     await fs.writeFile(`${appHome()}/${CACHE_DIR}/${name}`, bytes ?? (await fs.readFile(abs))); // reuse the header-read bytes when we have them
+    if (this.file !== path || !this.current(context)) return; // navigated away while caching
     this.img = { rel: `${CACHE_DIR}/${name}`, w: w || 300, h: h || 200, bytes: info.size };
   }
 
@@ -419,24 +434,29 @@ export default class FilesEditor extends View {
   }
 
   save(cx) {
-    if (!this.code || !this.file) return;
+    if (!this.code || !this.file || this.saving) return;
     if (this.readonly) {
       if (this.on && !this.dirty) notify({ title: "Remote file is read-only", body: `${this.file} lives on another machine. Saving would write to this computer's copy of the path, so the editor keeps remote files read-only.`, level: "info", timeout: 3200 });
       return;
     }
     const text = this.code.value(), abs = under(this.root, this.file), file = this.file, expected = this.original;
+    this.saving = true;
     cx.spawn(async (cx) => {
       try {
         await writeTextFile(abs, text, expected); // rejects when the file changed on disk since it was opened
         if (this.file !== file) return;
-        this.original = text; this.dirty = false;
+        // The write succeeded, so `text` is now on disk: always advance the CAS
+        // baseline. Only clear the dirty flag if the editor still holds exactly
+        // what was written (edits made while the save was in flight are unsaved).
+        this.original = text;
+        this.dirty = this.code?.value() !== text;
         this.status = { level: "ok", text: "Saved" };
       } catch (err) {
         if (this.file !== file) return;
         const reason = String(err?.message ?? err ?? "unknown error");
         this.status = { level: "error", text: `Save failed — ${reason}` };
         notify({ title: "Could not save", body: `${file}: ${reason}`, level: "error", timeout: 3200 });
-      } finally { cx.notify(); }
+      } finally { this.saving = false; cx.notify(); }
     });
   }
 
@@ -496,7 +516,15 @@ export default class FilesEditor extends View {
   launchDefault(abs) {
     const platform = window()?.platform;
     const windows = platform === "windows" && !settings()?.wsl; // WSL opens through the distro's xdg-open
-    const [command, args] = platform === "macos" ? ["open", [abs]] : windows ? ["cmd", ["/c", "start", "", abs]] : ["xdg-open", [abs]];
+    // `cmd /c start` re-parses its arguments, so a path with `&`/`|`/`%`
+    // would run another command. `Invoke-Item -LiteralPath` avoids both
+    // shell re-parsing and PowerShell wildcard expansion (`[`/`]`).
+    let command = "xdg-open", args = [abs];
+    if (platform === "macos") { command = "open"; args = [abs]; }
+    else if (windows) {
+      const lit = String(abs).replace(/'/g, "''");
+      command = "powershell"; args = ["-NoProfile", "-Command", `Invoke-Item -LiteralPath '${lit}'`];
+    }
     exec(command, args).then(r => { if (r.code !== 0) notify({ title: "Could not open", body: abs, level: "error", timeout: 2600 }); })
       .catch(() => notify({ title: "Could not open", body: abs, level: "error", timeout: 2600 }));
   }

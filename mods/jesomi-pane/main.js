@@ -79,7 +79,7 @@ export default class JesomiPane extends View {
     const base = theme();
     const background = p.program_background;
     const t = background ? programInk(base, background) : base;
-    const alphaHex = OPACITY_HEX[String(layoutOptions().terminal_opacity ?? "88")] ?? "de";
+    const alphaHex = OPACITY_HEX[String(layoutOptions().terminal_opacity ?? "88")] ?? "e0";
 
     const title = p.title && p.title !== p.terminal && !/^t\d+$/.test(p.title) ? p.title : null;
     const name = p.name || ((p.program?.agent || p.program?.shell) && p.program.name) || title || p.program?.name || "terminal";
