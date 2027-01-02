@@ -93,9 +93,9 @@ function formatDateKey(y, m, d) {
 }
 
 function dayOfYear(y, m, d) {
-  const start = new Date(y, 0, 1);
-  const target = new Date(y, m, d);
-  return Math.floor((target - start) / 86400000) + 1;
+  // UTC arithmetic: local dates straddle DST transitions (23h/25h days),
+  // which skews a millisecond difference.
+  return Math.round((Date.UTC(y, m, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
 }
 
 function buildCalendarCells(year, month, today) {

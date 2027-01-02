@@ -202,8 +202,8 @@ export default class JesomiTabs extends View {
     const right = compact ? 4 : 10;
     const captionWidth = w?.buttons && compact ? 3 * 20 + 2 * 4 : captions;
     const tabRoom = rowWidth - left - right - restore - captionWidth - 34;
-    const panelWidths = (enabled.includes("files") ? 72 : 0) + (enabled.includes("changes") ? 94 : 0) + (commandsId ? 96 : 0) + (historyId ? 92 : 0);
-    const iconWidths = enabled.filter(panel => panel === "files" || panel === "changes" || panel === commandsId || panel === historyId).length * 36;
+    const panelWidths = (enabled.includes("files") ? 72 : 0) + (enabled.includes("changes") ? 94 : 0) + (graphId ? 66 : 0) + (commandsId ? 96 : 0) + (historyId ? 92 : 0);
+    const iconWidths = enabled.filter(panel => panel === "files" || panel === "changes" || panel === graphId || panel === commandsId || panel === historyId).length * 36;
     const panelLabels = tabRoom >= 110 + panelWidths;
     const panelIcons = panelLabels || tabRoom >= 110 + iconWidths;
     const tabWidth = tabRoom - (panelLabels ? panelWidths : panelIcons ? iconWidths : 0);
@@ -336,6 +336,7 @@ export default class JesomiTabs extends View {
       .child(h_flex().h_full().flex_none().items_center().gap(6)
         .when(panelIcons && enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
         .when(panelIcons && enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
+        .when(panelIcons && graphId, el => el.child(panelButton(graphId, "Git", "mods/git-graph/icons/graph.svg")))
         .when(panelIcons && commandsId, el => el.child(panelButton(commandsId, "Commands", "mods/jesomi-tabs/icons/terminal.svg")))
         .when(panelIcons && historyId, el => el.child(panelButton(historyId, "Sessions", "mods/jesomi-tabs/icons/history.svg")))
         .when(w?.buttons, el => el.child(h_flex().ml(compact ? 0 : 10).gap(compact ? 4 : 6).flex_none()
