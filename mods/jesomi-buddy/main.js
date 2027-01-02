@@ -26,6 +26,12 @@ const WINTER_IDLE_LINES = [
   "Warm cocoa break? ☕",
 ];
 
+const STARRY_IDLE_LINES = [
+  "Wandering the stars ✨",
+  "Making a wish 🌙",
+  "Starlight standby 💫",
+];
+
 function buddyName() {
   const v = shared(NAME_KEY);
   return typeof v === "string" && v.trim() ? v.trim() : DEFAULT_NAME;
@@ -152,18 +158,25 @@ export default class JesomiBuddy extends View {
     }
 
     const lines = variant === "winter" ? WINTER_IDLE_LINES
-      : variant === "diary" ? DIARY_IDLE_LINES
-        : COZY_IDLE_LINES;
+      : variant === "starry" ? STARRY_IDLE_LINES
+        : variant === "diary" ? DIARY_IDLE_LINES
+          : COZY_IDLE_LINES;
     const sprite = variant === "winter"
       ? "mods/jesomi-buddy/art/muffler.png"
-      : variant === "diary"
-        ? "mods/jesomi-buddy/art/bowtie.png"
-        : "mods/jesomi-buddy/art/sleep.png";
+      : variant === "starry"
+        ? "mods/jesomi-buddy/art/astronaut.png"
+        : variant === "diary"
+          ? "mods/jesomi-buddy/art/bowtie.png"
+          : "mods/jesomi-buddy/art/sleep.png";
+
+    const standby = variant === "winter" ? "snow standby"
+      : variant === "starry" ? "starlight standby"
+        : "cozy standby";
 
     return {
       frames: [sprite],
       status: lines[this.pet % lines.length],
-      sub: list.length > 0 ? `${list.length} idle` : (variant === "winter" ? "snow standby" : "cozy standby"),
+      sub: list.length > 0 ? `${list.length} idle` : standby,
       color: t.accent,
       target: null,
       pulse: false,
