@@ -24,7 +24,7 @@
   "colors": {
     "background": "#1e191c",
     "canvas": "#171316",
-    "chrome": "#171316bf",
+    "chrome": "#171316",
     "surface": "#282125",
     "popover": "#2a2227",
     "raised": "#342b30",

@@ -3,6 +3,12 @@ import { h_flex } from "gpui-base";
 import { panes, props, run, theme, home, layoutOptions } from "herdr";
 
 const OPACITY_HEX = {
+  // Current steps, mirroring panel_opacity (55/75/88/100).
+  "55": "8c",
+  "75": "bf",
+  "88": "e0",
+  "solid": "ff",
+  // Legacy steps, kept for persisted layoutOptions from before the unification.
   "65": "a6",
   "78": "c7",
   "87": "de",
@@ -73,7 +79,7 @@ export default class JesomiPane extends View {
     const base = theme();
     const background = p.program_background;
     const t = background ? programInk(base, background) : base;
-    const alphaHex = OPACITY_HEX[String(layoutOptions().terminal_opacity ?? "87")] ?? "de";
+    const alphaHex = OPACITY_HEX[String(layoutOptions().terminal_opacity ?? "88")] ?? "de";
 
     const title = p.title && p.title !== p.terminal && !/^t\d+$/.test(p.title) ? p.title : null;
     const name = p.name || ((p.program?.agent || p.program?.shell) && p.program.name) || title || p.program?.name || "terminal";

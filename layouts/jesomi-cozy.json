@@ -9,7 +9,7 @@
     "image": "backgrounds/jesomi-cozy-dark.png",
     "fit": "cover"
   },
-  "terminal_opacity": 0.87,
+  "terminal_opacity": 0.88,
   "terminal_padding": [
     10,
     18
@@ -69,51 +69,42 @@
       "kind": "choice",
       "label": "Terminal opacity",
       "description": "How strongly the terminal background covers the Jesomi wallpaper.",
-      "default": "87",
+      "default": "88",
       "choices": [
         {
-          "value": "65",
-          "label": "65% · Vivid backdrop"
+          "value": "55",
+          "label": "55% · Vivid"
         },
         {
-          "value": "78",
-          "label": "78% · Subtle"
+          "value": "75",
+          "label": "75% · Frosted"
         },
         {
-          "value": "87",
-          "label": "87% · Default"
+          "value": "88",
+          "label": "88% · Rich"
         },
         {
-          "value": "95",
-          "label": "95% · High contrast"
-        },
-        {
-          "value": "100",
+          "value": "solid",
           "label": "100% · Opaque"
         }
       ],
       "set": {
-        "65": {
+        "55": {
           "root": {
-            "terminal_opacity": 0.65
+            "terminal_opacity": 0.55
           }
         },
-        "78": {
+        "75": {
           "root": {
-            "terminal_opacity": 0.78
+            "terminal_opacity": 0.75
           }
         },
-        "87": {
+        "88": {
           "root": {
-            "terminal_opacity": 0.87
+            "terminal_opacity": 0.88
           }
         },
-        "95": {
-          "root": {
-            "terminal_opacity": 0.95
-          }
-        },
-        "100": {
+        "solid": {
           "root": {
             "terminal_opacity": 1
           }
