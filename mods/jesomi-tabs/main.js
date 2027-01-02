@@ -53,7 +53,7 @@ function savedPanels() {
 // modman places a freshly mounted block as #agent-cmdlog / #git-graph unless a
 // template from another layout says otherwise, so resolve the live block by
 // content.mod. Other panel ids (files, changes) pass through unchanged.
-const PANEL_MODS = { graph: "git-graph", commands: "agent-cmdlog" };
+const PANEL_MODS = { graph: "git-graph", commands: "agent-cmdlog", history: "session-history" };
 function panelBlockId(body, id) {
   const mod = PANEL_MODS[id];
   return mod ? body?.children?.find(child => child.content?.mod === mod)?.id ?? null : id;
@@ -188,9 +188,11 @@ export default class JesomiTabs extends View {
     // whatever the layout uses, so enable the id resolved by the mod it hosts.
     const graphId = panelBlockId(body, "graph");
     const commandsId = panelBlockId(body, "commands");
+    const historyId = panelBlockId(body, "history");
     const enabled = [...(shared("workspace.panels") ?? ["files", "changes"])];
     if (graphId && !enabled.includes(graphId)) enabled.push(graphId);
     if (commandsId && !enabled.includes(commandsId)) enabled.push(commandsId);
+    if (historyId && !enabled.includes(historyId)) enabled.push(historyId);
     const windows = w?.platform === "windows";
     const rowWidth = (this.rowWidth ?? Infinity) / settings().zoom;
     const captions = w?.buttons ? 3 * (windows ? 28 : 22) + 2 * 8 + 16 : 0;
@@ -200,8 +202,8 @@ export default class JesomiTabs extends View {
     const right = compact ? 4 : 10;
     const captionWidth = w?.buttons && compact ? 3 * 20 + 2 * 4 : captions;
     const tabRoom = rowWidth - left - right - restore - captionWidth - 34;
-    const panelWidths = (enabled.includes("files") ? 72 : 0) + (enabled.includes("changes") ? 94 : 0) + (commandsId ? 96 : 0);
-    const iconWidths = enabled.filter(panel => panel === "files" || panel === "changes" || panel === commandsId).length * 36;
+    const panelWidths = (enabled.includes("files") ? 72 : 0) + (enabled.includes("changes") ? 94 : 0) + (commandsId ? 96 : 0) + (historyId ? 92 : 0);
+    const iconWidths = enabled.filter(panel => panel === "files" || panel === "changes" || panel === commandsId || panel === historyId).length * 36;
     const panelLabels = tabRoom >= 110 + panelWidths;
     const panelIcons = panelLabels || tabRoom >= 110 + iconWidths;
     const tabWidth = tabRoom - (panelLabels ? panelWidths : panelIcons ? iconWidths : 0);
@@ -335,6 +337,7 @@ export default class JesomiTabs extends View {
         .when(panelIcons && enabled.includes("files"), el => el.child(panelButton("files", "Files", "mods/files/file.svg")))
         .when(panelIcons && enabled.includes("changes"), el => el.child(panelButton("changes", "Changes", "mods/changes/changes.svg")))
         .when(panelIcons && commandsId, el => el.child(panelButton(commandsId, "Commands", "mods/jesomi-tabs/icons/terminal.svg")))
+        .when(panelIcons && historyId, el => el.child(panelButton(historyId, "Sessions", "mods/jesomi-tabs/icons/history.svg")))
         .when(w?.buttons, el => el.child(h_flex().ml(compact ? 0 : 10).gap(compact ? 4 : 6).flex_none()
           .child(button("minimize", windowIcon("min"), "Minimize", () => run("window.minimize"), !windows, captionSize))
           .child(button("maximize", windowIcon(w.maximized ? "restore" : "max"), w.maximized ? "Restore" : "Maximize", () => run("window.maximize"), !windows, captionSize))
